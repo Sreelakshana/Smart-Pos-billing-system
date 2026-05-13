@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reports</title>
+    <style>
+
+        body{
+    background:
+        linear-gradient(rgba(255, 122, 24, 0.5), rgba(255, 183, 71, 0.5)),
+        url('https://media.istockphoto.com/id/837011094/photo/defocused-blurred-motion-abstract-background-orange-yellow.jpg?s=612x612&w=0&k=20&c=S2NGfIxSX4AzJoHgtv1gL1IS7jmdVYUX51VDApSs63s=');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+       /* Main Heading */
+       h1{
+           text-align:center;
+           color:white;
+       }
+
+       /* Cards */
+       .card{
+           width:200px;
+           margin:20px auto;
+           background:white;
+           padding:15px;
+           border-radius:8px;
+           text-align:center;
+           box-shadow:0 5px 15px rgba(0,0,0,0.2);
+       }
+
+       .card h3{
+           margin:10px 0;
+           color:#ff7a18;
+       }
+
+       .card p{
+           font-size:18px;
+           font-weight:bold;
+       }
+
+       /* Sub heading */
+       h2{
+           text-align:center;
+           color:white;
+           margin-top:30px;
+       }
+
+       /* Table */
+       table{
+           width:80%;
+           margin:20px auto;
+           border-collapse:collapse;
+           background:white;
+       }
+
+       /* Header */
+       th{
+           border:1px solid #ccc;
+           padding:10px;
+           background:#ff7a18;
+           color:white;
+       }
+
+       /* Cells */
+       td{
+           border:1px solid #ccc;
+           padding:10px;
+           text-align:center;
+       }
+
+       /* Alternate rows */
+       tr:nth-child(even){
+           background:#fff3e6;
+       }
+
+       /* Back link */
+       a{
+           display:block;
+           text-align:center;
+           margin-top:20px;
+           text-decoration:none;
+           color:white;
+           font-weight:bold;
+       }
+
+       a:hover{
+           text-decoration:underline;
+       }
+
+    </style>
+</head>
+<body>
+
+<h1>Sales Reports</h1>
+
+<div class="card">
+    <h3>Total Sales</h3>
+    <p>₹ <span th:text="${totalSales}"></span></p>
+</div>
+
+<div class="card">
+    <h3>Total Bills</h3>
+    <p><span th:text="${billCount}"></span></p>
+</div>
+
+<h2>Bill History</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Total</th>
+        <th>Date</th>
+    </tr>
+
+    <tr th:each="bill : ${bills}">
+        <td th:text="${bill.id}"></td>
+        <td th:text="${bill.customerName}"></td>
+        <td th:text="${bill.total}"></td>
+        <td th:text="${bill.billDate}"></td>
+    </tr>
+
+</table>
+
+<br>
+<a href="/dashboard">Back Dashboard</a>
+
+</body>
+</html>

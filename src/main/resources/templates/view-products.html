@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Products</title>
+    <style>
+
+        body{
+    background:
+        linear-gradient(rgba(255, 122, 24, 0.5), rgba(255, 183, 71, 0.5)),
+        url('https://media.istockphoto.com/id/837011094/photo/defocused-blurred-motion-abstract-background-orange-yellow.jpg?s=612x612&w=0&k=20&c=S2NGfIxSX4AzJoHgtv1gL1IS7jmdVYUX51VDApSs63s=');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+       /* Heading */
+       h1{
+           text-align:center;
+           color:black;
+       }
+
+       /* Top links */
+       .top{
+           text-align:center;
+           margin-bottom:20px;
+       }
+
+       .top a{
+           text-decoration:none;
+           color:#white;
+           font-weight:bold;
+           margin:0 10px;
+       }
+
+       .top a:hover{
+           text-decoration:underline;
+       }
+
+       /* Table */
+       table{
+           width:80%;
+           margin:20px auto;
+           border-collapse:collapse;
+           background:white;
+       }
+
+       /* Header */
+       th{
+           border:1px solid #ccc;
+           padding:10px;
+           background:#ff7a18;
+           color:white;
+       }
+
+       /* Cells */
+       td{
+           border:1px solid #ccc;
+           padding:10px;
+           text-align:center;
+       }
+
+       /* Alternate rows */
+       tr:nth-child(even){
+           background:#fff3e6;
+       }
+
+       /* Buttons (Edit/Delete) */
+       .btn{
+           text-decoration:none;
+           padding:5px 10px;
+           border-radius:5px;
+           color:white;
+           margin:2px;
+       }
+
+       /* Delete button */
+       .btn:first-child{
+           background:#dc3545;
+       }
+
+       /* Edit button */
+       .btn:last-child{
+           background:#28a745;
+       }
+
+       /* Search box */
+       form{
+           text-align:center;
+           margin-top:20px;
+       }
+
+       input{
+           padding:8px;
+           width:200px;
+           border:1px solid #ccc;
+           border-radius:5px;
+       }
+
+       button{
+           padding:8px 12px;
+           background:#ff7a18;
+           color:white;
+           border:none;
+           border-radius:5px;
+           cursor:pointer;
+       }
+
+       button:hover{
+           opacity:0.9;
+       }
+
+    </style>
+</head>
+<body>
+
+<h1>All Products</h1>
+
+<div class="top">
+    <a href="/dashboard">Dashboard</a> |
+    <a href="/add-product">Add Product</a>
+</div>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="p : ${products}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.stock}"></td>
+        <td>
+            <a class="btn"
+               th:href="@{/delete-product/{id}(id=${p.id})}">
+                Delete
+            </a>
+
+            <a class="btn"
+               th:href="@{/edit-product/{id}(id=${p.id})}">
+                Edit
+            </a>
+
+
+        </td>
+
+    </tr>
+
+    <form action="/search-product" method="get">
+
+        <input type="text"
+               name="keyword"
+               placeholder="Search Product">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+</table>
+
+</body>
+</html>
